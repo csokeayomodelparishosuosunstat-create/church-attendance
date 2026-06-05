@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CSOC Oke Ayo Osu Model Parish | Official Website</title>
+    <meta name="description" content="Official website of The Sacred Cherubim & Seraphim Church of Nigeria, Oke Ayo Osu Model Parish. Register your attendance online.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f0e8;
+            color: #2c2c2c;
+        }
+        
+        /* Top Banner */
+        .top-banner {
+            background: #8B4513;
+            color: #FFD700;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        /* Header */
+        .main-header {
+            background: linear-gradient(135deg, #1a3c2c 0%, #2d5a3f 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .main-header::before {
+            content: "✝";
+            font-size: 100px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .main-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+        
+        .main-header h2 {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+        
+        .main-header .contact-header {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 40px;
+        }
+        
+        /* Navigation */
+        .nav-bar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2d5a3f;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover {
+            color: #8B4513;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #1a3c2c;
+        }
+        
+        .service-times {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            min-width: 180px;
+        }
+        
+        .service-card strong {
+            color: #8B4513;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #1a3c2c;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #3d3d3d;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.2);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #1a3c2c 0%, #2d5a3f 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26,60,44,0.3);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.7;
+            transform: none;
+        }
+        
+        /* Info Card */
+        .info-card {
+            background: linear-gradient(135deg, #1a3c2c 0%, #2d5a3f 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            color: white;
+        }
+        
+        .info-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .info-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .info-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+        }
+        
+        .message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+        
+        .loading {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        /* About Us Section */
+        .about-section {
+            margin-top: 3rem;
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .about-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #1a3c2c;
+            margin-bottom: 1rem;
+            border-left: 4px solid #FFD700;
+            padding-left: 1rem;
+        }
+        
+        .about-section p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+        
+        .about-quote {
+            font-style: italic;
+            color: #8B4513;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #FFD700;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            margin-top: 2rem;
+            background: #1a3c2c;
+            border-radius: 24px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+        
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            color: #FFD700;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-card, .info-card, .about-section, .contact-section {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        📍 Oke Ayo Osu, Osun State, Nigeria | ✝️ The House of Prayer for All Nations
+    </div>
+    
+    <div class="main-header">
+        <div class="logo">⛪</div>
+        <h1>THE SACRED CHERUBIM & SERAPHIM CHURCH OF NIGERIA</h1>
+        <h2>ARAROMI OKE-AYO MODEL PARISH HEADQUARTERS,<br>OKE-AYO DCC, OSU, OSUN STATE.</h2>
+        <div class="contact-header">
+            📞 08162632204 | 07035545877
+        </div>
+    </div>
+    
+    <div class="nav-bar">
+        <div class="nav-links">
+            <a href="#home">🏠 Home</a>
+            <a href="#about">📖 About Us</a>
+            <a href="#services">📅 Service Times</a>
+            <a href="#register">📋 Register Attendance</a>
+            <a href="#contact">📞 Contact</a>
+        </div>
+    </div>
+    
+    <div class="container" id="home">
+        <div class="welcome-section">
+            <h3>Welcome to Oke Ayo Osu Parish</h3>
+            <p style="margin-top: 0.5rem; color: #666;">A place of worship, prayer, holiness, and divine encounter</p>
+            <div class="service-times" id="services">
+                <div class="service-card"><strong>🕊️ Sunday Service</strong>9:00 AM - 2:00 PM</div>
+                <div class="service-card"><strong>📖 Bible Study</strong>Wednesday 5:00 PM</div>
+                <div class="service-card"><strong>🙏 Prayer Meeting/Night Vigil</strong>Friday 10:00 PM</div>
+            </div>
+        </div>
+        
+        <div class="two-columns" id="register">
+            <!-- Registration Form -->
+            <div class="form-card">
+                <h3 class="form-title">📋 Register Your Attendance</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Fill in your details below to mark your attendance</p>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" required placeholder="Enter your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Second Name *</label>
+                        <input type="text" id="secondName" required placeholder="Enter your middle name">
+                    </div>
+                    <div class="form-group">
+                        <label>Surname *</label>
+                        <input type="text" id="surname" required placeholder="Enter your surname">
+                    </div>
+                    <div class="form-group">
+                        <label>Sex *</label>
+                        <select id="sex" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">👨 Male</option>
+                            <option value="Female">👩 Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="e.g., 08012345678">
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">✍️ Submit Registration</button>
+                </form>
+                <div id="messageDiv"></div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="info-card">
+                <h4>✨ Why Register Your Attendance?</h4>
+                <ul>
+                    <li>Keep track of your fellowship records</li>
+                    <li>Receive church updates and announcements</li>
+                    <li>Get prayer requests and special notifications</li>
+                    <li>Be part of our growing church family</li>
+                    <li>Access to members-only events</li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                    <p style="font-size: 0.85rem;">📖 "Let us not give up meeting together, as some are in the habit of doing, but encouraging one another." — Hebrews 10:25</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- About Us Section -->
+        <div class="about-section" id="about">
+            <h4>📖 About Us</h4>
+            <p>Welcome to The Sacred Cherubim & Seraphim Church of Nigeria, Oke Ayo Osu Model Parish, a place of worship, prayer, holiness, and divine encounter. We are a Christ-centered church committed to proclaiming the Gospel of Jesus Christ, nurturing spiritual growth, and leading souls into a deeper relationship with God.</p>
+            <p>Guided by the power of the Holy Spirit and the teachings of the Holy Bible, we uphold the values of faith, righteousness, love, and service. Through fervent prayers, inspiring worship, biblical teachings, and community outreach, we strive to bring hope, healing, and transformation to individuals, families, and society.</p>
+            <p>Our mission is to raise disciples of Christ, win souls for God's Kingdom, and create an atmosphere where everyone can experience God's presence and power. We welcome all people regardless of background to join us in worship as one family united in faith and love.</p>
+            <div class="about-quote">
+                "A place where prayers are answered, lives are transformed, and God is glorified."
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="contact-section" id="contact">
+            <h4>📞 Contact Us</h4>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:csokeayomodelparishosuosunstat@gmail.com">csokeayomodelparishosuosunstat@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <a href="tel:08033621563">08033621563</a>
+                </div>
+                <div class="contact-item">
+                    <span>🏠</span>
+                    <span>Oke Ayo Osu, Osun State, Nigeria</span>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">
+                <p>📞 Church Headquarters: 08162632204, 07035545877</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-footer">
+        <p>THE SACRED CHERUBIM & SERAPHIM CHURCH OF NIGERIA</p>
+        <p>Araromi Oke-Ayo Model Parish Headquarters, Oke-Ayo DCC, Osu, Osun State.</p>
+        <p style="font-size: 0.7rem; margin-top: 0.5rem;">© 2024 All Rights Reserved | Powered by Faith</p>
+    </div>
+
+    <script>
+        // ============================================
+        // YOUR GOOGLE APPS SCRIPT URL
+        // ============================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvfr55dPPx3crp2be--_Tgirr3T9xqqiAUeWNIGsCpjJlqBcJFLErO5-HMgY2DQP6i/exec";
+        
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageDiv = document.getElementById('messageDiv');
+
+        function showMessage(msg, type) {
+            messageDiv.innerHTML = `<div class="message ${type}">${msg}</div>`;
+            setTimeout(() => {
+                if (messageDiv.innerHTML.includes(msg)) {
+                    messageDiv.innerHTML = "";
+                }
+            }, 6000);
+        }
+
+        async function submitToGoogleSheets(formData) {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                return true;
+            } catch (error) {
+                console.error('Submission error:', error);
+                return false;
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const secondName = document.getElementById('secondName').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const sex = document.getElementById('sex').value;
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!firstName || !secondName || !surname || !sex || !phone) {
+                showMessage('❌ Please fill in all fields', 'error');
+                return;
+            }
+
+            if (phone.length < 8) {
+                showMessage('❌ Please enter a valid phone number', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Submitting...';
+            showMessage('📤 Sending registration to church database...', 'loading');
+
+            const formData = {
+                firstName: firstName,
+                secondName: secondName,
+                surname: surname,
+                sex: sex,
+                phone: phone,
+                timestamp: new Date().toISOString(),
+                registeredAt: new Date().toLocaleString()
+            };
+
+            const success = await submitToGoogleSheets(formData);
+            
+            if (success) {
+                showMessage('✅ Registration Successful! Welcome to CSOC Oke Ayo Osu Parish. God bless you!', 'success');
+                form.reset();
+            } else {
+                showMessage('❌ Registration Failed. Please check your connection and try again.', 'error');
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✍️ Submit Registration';
+        });
+    </script>
+</body>
+</html>
